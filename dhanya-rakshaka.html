@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanya Rakshaka - Paddy Disease Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+<div class="max-w-4xl mx-auto p-4">
+
+    <!-- Header -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-3">
+            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+            </svg>
+            <h1 class="text-3xl font-bold text-green-800">Dhanya Rakshaka</h1>
+        </div>
+        <p class="text-gray-600">ధాన్య రక్షక | ಧಾನ್ಯ ರಕ್ಷಕ</p>
+        <p class="text-sm text-gray-500 mt-2">Your Paddy Health Expert</p>
+    </div>
+
+    <!-- Main Form -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h3 class="font-bold text-gray-800 mb-4">Enter Information</h3>
+
+        <!-- Location and Variety -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Your Location *</label>
+                <select id="location" class="w-full p-3 border border-gray-300 rounded-lg">
+                    <option value="">Select</option>
+                    <option value="Tumkur, Karnataka">Tumkur, Karnataka</option>
+                    <option value="Mandya, Karnataka">Mandya, Karnataka</option>
+                    <option value="Guntur, AP">Guntur, AP</option>
+                    <option value="Krishna, AP">Krishna, AP</option>
+                    <option value="Warangal, Telangana">Warangal, Telangana</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Paddy Variety *</label>
+                <select id="variety" class="w-full p-3 border border-gray-300 rounded-lg">
+                    <option value="">Select</option>
+                    <option value="BPT 5204">BPT 5204</option>
+                    <option value="Sona Masuri">Sona Masuri</option>
+                    <option value="Swarna">Swarna</option>
+                    <option value="Local Variety">Local Variety</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Language -->
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Language</label>
+            <select id="language" class="w-full p-3 border border-gray-300 rounded-lg">
+                <option value="english">English</option>
+                <option value="telugu">తెలుగు</option>
+                <option value="kannada">ಕನ್ನಡ</option>
+            </select>
+        </div>
+
+        <!-- Text Input -->
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Describe the Problem *</label>
+            <textarea id="problem" class="w-full p-3 border border-gray-300 rounded-lg h-32"
+                      placeholder="Leaves turning yellow with brown spots..."></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button onclick="getDiagnosis()"
+                class="w-full bg-green-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-700">
+            Get Treatment Advice
+        </button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden bg-white rounded-lg shadow-lg p-8 mb-6 text-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-green-600 mx-auto"></div>
+        <p class="mt-4 font-semibold">Analyzing...</p>
+    </div>
+
+    <!-- Response -->
+    <div id="response" class="hidden bg-white rounded-lg shadow-lg p-6 space-y-4">
+        <h2 class="text-2xl font-bold">Diagnosis Result</h2>
+
+        <div><strong>Disease:</strong> <span id="diseaseName"></span></div>
+        <div><strong>Symptoms:</strong> <span id="symptoms"></span></div>
+        <div><strong>Organic Treatment:</strong> <span id="organicTreatment"></span></div>
+        <div><strong>Chemical Treatment:</strong> <span id="chemicalTreatment"></span></div>
+        <div><strong>Safety:</strong> <span id="safety"></span></div>
+        <div><strong>Prevention:</strong> <span id="prevention"></span></div>
+    </div>
+
+</div>
+
+<script>
+function getDiagnosis() {
+    const location = document.getElementById('location').value;
+    const variety = document.getElementById('variety').value;
+    const problem = document.getElementById('problem').value;
+
+    if (!location || !variety || !problem.trim()) {
+        alert("Please fill all required fields");
+        return;
+    }
+
+    document.getElementById('loading').classList.remove('hidden');
+    document.getElementById('response').classList.add('hidden');
+
+    setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('response').classList.remove('hidden');
+
+        document.getElementById('diseaseName').innerText = "Brown Plant Hopper";
+        document.getElementById('symptoms').innerText = "Yellowing leaves and drying plants";
+        document.getElementById('organicTreatment').innerText = "Neem oil spray (10ml/L)";
+        document.getElementById('chemicalTreatment').innerText = "Imidacloprid spray";
+        document.getElementById('safety').innerText = "Use gloves and mask";
+        document.getElementById('prevention').innerText = "Balanced fertilizer use";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
